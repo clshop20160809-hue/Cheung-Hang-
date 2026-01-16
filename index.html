@@ -12,6 +12,7 @@
             font-family: 'Noto Sans TC', 'Nunito', sans-serif;
             background-color: #FFF9F2;
             color: #5D4037;
+            overflow-x: hidden;
         }
         .font-handwriting {
             font-family: 'Handlee', 'Noto Sans TC', cursive;
@@ -19,6 +20,11 @@
         .comic-border {
             border: 3px solid #5D4037;
             box-shadow: 5px 5px 0px #D4A373;
+        }
+        .active-panel-border {
+            border: 5px solid #E0A96D;
+            box-shadow: 0 0 20px rgba(224, 169, 109, 0.5);
+            transform: scale(1.02);
         }
         .warm-gradient {
             background: linear-gradient(135deg, #FFEDD5 0%, #FED7AA 100%);
@@ -31,19 +37,27 @@
         .animate-float {
             animation: float 3s ease-in-out infinite;
         }
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white; }
+            .comic-border { box-shadow: none; border: 2px solid black; }
+        }
     </style>
 <script type="importmap">
 {
   "imports": {
     "react": "https://esm.sh/react@^19.2.3",
     "react/": "https://esm.sh/react@^19.2.3/",
-    "@google/genai": "https://esm.sh/@google/genai@^1.37.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+    "react-dom": "https://esm.sh/react-dom@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
   }
 }
 </script>
 </head>
 <body>
     <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
 </body>
 </html>
